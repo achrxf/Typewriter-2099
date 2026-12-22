@@ -40,6 +40,10 @@ Choose the page size, margins, typeface, title lettering, ornaments and what to 
 
 `Ctrl K` opens a menu of everything.
 
+## Demo
+
+The Demo button opens *Notes from Underground* (Fyodor Dostoevsky, translated by Constance Garnett, 1918, public domain; text from the Standard Ebooks edition, CC0) with every tool at work on it, and a tour of each. It is a separate book that starts fresh each time and never touches your own. Hide the button in Settings, General. A new feature gets a new step in `STEPS` in `demo.js`.
+
 ## Put it online
 
 Settings > Pages > Deploy from a branch > `main`, `/ (root)`. The browser can then install it like an app, and it works offline.
@@ -50,4 +54,4 @@ In the browser's storage on your device. It is never uploaded and never enters t
 
 ## Files
 
-`app.js` the app, `book.js` page layout and PDF, `files.js` Word, EPUB and import, `lib.js` the library, `ornaments.js` the drawn ornaments, `spell.js` the spelling worker, `sw.js` offline use. No build step. `vendor` holds pdf-lib, fontkit, pdf.js, nspell, the dictionaries and a word list from WordNet; `fonts` holds the typefaces. Their licences are in `vendor/licenses` and `fonts/licenses`.
+`app.js` the app, `book.js` page layout and PDF, `files.js` Word, EPUB and import, `lib.js` the library, `demo.js` and `demo-book.json` the demo, `ornaments.js` the drawn ornaments, `spell.js` the spelling worker, `sw.js` offline use. No build step. `vendor` holds pdf-lib, fontkit, pdf.js, nspell, the dictionaries and a word list from WordNet; `fonts` holds the typefaces. Their licences are in `vendor/licenses` and `fonts/licenses`.

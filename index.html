@@ -26,6 +26,8 @@
   <button id="bChap" aria-expanded="false" title="Chapters (Ctrl B)"><span id="tChap"></span></button>
   <button id="bCount" aria-expanded="false" title="Progress" hidden><span id="tCount"></span></button>
   <span class="gap"></span>
+  <button id="bTour" hidden>Tour</button>
+  <button id="bDemo" hidden>Demo</button>
   <button id="bNotes" data-open="notes" hidden>Notes</button>
   <button id="bReview" data-open="review" hidden>Review</button>
   <button id="bRead" hidden>Read</button>
@@ -50,12 +52,14 @@
 <div id="lpill" role="toolbar" aria-label="Mark the selected text" hidden></div>
 <div id="mk" hidden></div>
 <input type="file" id="fLib" accept=".pdf,.epub,.docx,.md,.txt" multiple hidden aria-label="Choose books">
+<aside id="tour" aria-label="Demo tour" hidden></aside>
 <div id="lock" hidden><div><h2>Your book is open in another tab</h2><p>Writing in two places at once could lose words, so this tab is resting.</p><button id="bTake">Write here instead</button></div></div>
 <div id="toast" role="status" hidden></div>
 <script src="files.js"></script>
 <script src="ornaments.js"></script>
 <script src="book.js"></script>
 <script src="lib.js"></script>
+<script src="demo.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
