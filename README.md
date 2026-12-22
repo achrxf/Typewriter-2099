@@ -57,3 +57,13 @@ On your device. It is never uploaded and never enters this repository. Clearing 
 ## Files
 
 `app.js` the app, `book.js` page layout and PDF, `files.js` Word, EPUB and import, `lib.js` the library, `board.js` the scrap board, `voice.js` and `voice-worker.js` reading aloud, `voices` the two voices, `demo.js` and `demo-book.json` the tutorial, `ornaments.js` the drawn ornaments, `spell.js` the spelling worker, `sw.js` offline use. No build step. `vendor` holds pdf-lib, fontkit, pdf.js, nspell, the dictionaries and a word list from WordNet; `fonts` holds the typefaces. Their licences are in `vendor/licenses` and `fonts/licenses`.
+
+## The Windows app
+
+`download/Typewriter2099-Setup-1.0.0.exe` installs for one user, with no administrator rights. Books are saved inside the app and as files in `Documents\Typewriter 2099`, with a copy for each of the last 30 days. Voices and piano sets are fetched from this page when first used, and then kept. When a new version is pushed here, the app offers to update itself; each file is checked against `version.json` before it is used, and a version that does not start is left behind.
+
+The program connects to this page only: for new versions, voices and piano. Nothing you write is sent anywhere.
+
+## Music
+
+Piano performances by Bernd Krueger (piano-midi.de), CC BY-SA 3.0 DE, rendered for this app; the recordings in `music/` carry the same licence. Piano sound: Salamander Grand by Alexander Holm, CC BY 3.0. The ambience is generated in the app.

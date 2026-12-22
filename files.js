@@ -28,7 +28,7 @@ const bytesOf=u=>Uint8Array.from(atob(u.slice(u.indexOf(',')+1)),c=>c.charCodeAt
 const png=async(d,w,h,vb,col='#1b1917',k=3)=>{const c=document.createElement('canvas');c.width=w*k;c.height=h*k;const x=c.getContext('2d');x.scale(c.width/vb[2],c.height/vb[3]);x.translate(-vb[0],-vb[1]);x.fillStyle=col;x.fill(new Path2D(d));return bytesOf(c.toDataURL('image/png'))};
 
 /* Word, with the same page settings as the PDF. Fonts travel inside the file. */
-async function docx(b,D,pics,L){
+async function docx(b,D,pics,L){D=Book.print(D);
   const MM=56.6929,tw=n=>Math.round(n),EMU=12700,z=D.size,lh=tw(z*D.lead*20),[,pw,ph]=Book.SIZES[D.page],mm=n=>tw(n*MM),inkW=(pw-D.mi-D.mo)*Book.MM;
   const media=[],rels=[];const addPic=(bytes,ext)=>{const id='m'+media.length;media.push([`word/media/${id}.${ext}`,bytes]);rels.push([id,'image',`media/${id}.${ext}`]);return id};let dn=1;
   const blip=(id,w,h)=>`<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${dn}" name="p${dn}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${w}" cy="${h}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic>`;
@@ -83,7 +83,7 @@ async function docx(b,D,pics,L){
   ...[1,2].flatMap(i=>hr.length?[[`word/_rels/header${i}.xml.rels`,RL(hr)]]:[]),...hm,
   ['word/footer1.xml',H+`<w:ftr ${NS}>${p(D.nums&&!D.ms?field('PAGE'):'','<w:spacing w:line="240" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="center"/>')}</w:ftr>`],...media])}
 
-async function epub(b,D,pics){
+async function epub(b,D,pics){D=Book.print(D);
   const id='urn:uuid:'+(crypto.randomUUID?.()||'10000000-1000-4000-8000-'+Date.now().toString(16).padStart(12,'0')),L=b.lang||'en',tf=Book.tf(D),man=[],files=[];
   const page=(t,inner,cls='')=>`<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="${L}" xml:lang="${L}"><head><title>${X(t||b.title)}</title><link rel="stylesheet" href="s.css"/></head><body class="${cls}">${inner}</body></html>`;
   const add=(n,type,data,prop='')=>{man.push([n,type,prop]);files.push(['o/'+n,data])};
@@ -168,7 +168,7 @@ async function asBook(file){
       const inl=(n,f,r)=>{for(const c of n.childNodes){if(c.nodeType===3){const t=c.data.replace(/\s+/g,' ');if(t)r.push([t,f])}else if(c.nodeType===1){const t=c.localName;if(t==='br')r.push([' ',f]);else if(t==='img'||t==='image'){const u=c.getAttribute('src')||c.getAttribute('href')||c.getAttribute('xlink:href');if(u)pend.push(u)}else if(!/^(script|style|title)$/.test(t))inl(c,f|(/^(i|em|cite)$/.test(t)?1:0)|(/^(b|strong)$/.test(t)?2:0),r)}}return r};
       const flush=async()=>{for(const u of pend.splice(0)){const p=await pic(path(name,u)).catch(()=>'');if(p)B.push({k:'img',src:p})}},tidy=r=>{while(r.length&&!r[0][0].trim())r.shift();if(r[0])r[0][0]=r[0][0].trimStart();while(r.length&&!r[r.length-1][0].trim())r.pop();return r};
       const walk=async n=>{for(const e of n.children){const t=e.localName;if(/^(script|style|nav)$/.test(t))continue;if(/^h[1-6]$/.test(t)){const r=tidy(inl(e,0,[]));if(r.length)B.push({k:'h',l:+t[1],r});await flush()}else if(t==='hr')B.push({k:'hr'});else if(t==='img'||t==='svg'){inl({childNodes:[e]},0,[]);await flush()}
-        else if([...e.children].some(c=>/^(p|div|h[1-6]|ul|ol|li|section|article|blockquote|figure|table|tr|td|header|hr|main|aside)$/.test(c.localName)))await walk(e);else{const r=tidy(inl(e,0,[]));if(r.length)B.push({k:e.closest('blockquote')?'q':t==='li'?'li':'p',r});await flush()}}};
+        else if([...e.children].some(c=>/^(p|div|h[1-6]|ul|ol|li|section|article|blockquote|figure|table|tr|td|header|hr|main|aside)$/.test(c.localName)))await walk(e);else{const r=tidy(inl(e,0,[]));if(r.length)B.push({k:t==='figcaption'?'cap':e.closest('blockquote')?'q':t==='li'?'li':'p',r});await flush()}}};
       await walk(d.body)}
   }else{const im={};let n=0;const cs=await read(file,x=>x,async b=>{const id='a'+(n++);im[id]=await data(await b.arrayBuffer(),b.type);return`{picture ${id}}`});for(const c of cs){if(c.part)B.push({k:'h',l:1,r:[[c.part,0]]});B.push({k:'h',l:2,r:[[c.title,0]]});for(const l of c.text)for(const q of paras(l))B.push(q.brk?{k:'hr'}:q.pic?{k:'img',src:im[q.pic]}:{k:'p',r:q.runs.map(x=>[x.t,x.i?1:0])})}}
   if(!B.some(b=>b.r))throw new Error('empty');return out}
