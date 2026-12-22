@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Typewriter 2099</title>
-<meta name="claude:search" content="A quiet writing app for novels, lit by candlelight. Words are typed on one page along a thread that glows as you write, and ornaments at the sides turn gold as the daily goal is reached. Holds chapters, notes, versions, spelling help and pictures, saves books as PDF, Word or EPUB, and has a library for reading and marking up PDFs and e-books beside the page. Distraction-free editor, light and dark.">
-<meta name="theme-color" content="#a09a91">
+<meta name="claude:search" content="A quiet writing app for novels. Words are typed on one lit page above a steel rail, with a small carriage and a fan of lamplight that follow each letter, and drawn ornaments at the sides. Holds chapters, notes, versions, spelling help and pictures, saves books as PDF, Word or EPUB, and has a library for reading and marking up PDFs and e-books beside the page. Distraction-free editor, light and dark.">
+<meta name="theme-color" content="#8d8e9c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -18,11 +18,10 @@
   <div id="grain"></div>
   <div id="win"><div id="mover" class="mv"><header id="phead"></header><div id="mirror" aria-hidden="true"></div><textarea id="ta" aria-label="Your page" spellcheck="false" autocapitalize="sentences" autocomplete="off"></textarea></div></div>
   <p id="hint" class="mv" hidden>Start writing.</p>
-  <div id="wire" class="mv" aria-hidden="true"><i id="lit"></i></div>
-  <div id="head" class="mv" aria-hidden="true"><div id="caret"></div><div id="spark"></div><div id="puck"></div></div>
+  <div id="rail" class="mv" aria-hidden="true"><i id="sprintbar"></i></div>
+  <div id="head" class="mv" aria-hidden="true"><div id="caret"></div><div id="spark"></div><div id="puck"><i><b id="fill"></b></i></div></div>
 </main>
 
-<i id="sprintbar" aria-hidden="true"></i>
 <nav id="top" aria-label="Writing tools">
   <button id="bChap" aria-expanded="false" title="Chapters (Ctrl B)"><span id="tChap"></span></button>
   <button id="bCount" aria-expanded="false" title="Progress" hidden><span id="tCount"></span></button>

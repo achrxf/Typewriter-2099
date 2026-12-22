@@ -1,11 +1,11 @@
 # Typewriter 2099
 
-A quiet place to write a novel, by candlelight. One page, a thread that glows under the words you have written, and a small gem that marks your place. The ornaments at the sides turn gold as you reach the day's goal. Everything else waits in the Menu. No account, no server, no AI.
+A quiet place to write a novel. One lit page, a steel rail, and a small carriage whose lamp follows every letter. Everything else waits in the Menu. No account, no server, no AI.
 
 ## Writing
 
-- Titles sit at the top of the page; the line walks down as you write, then rests while the page moves
-- Light and dark modes, eight pages, five lights, four markers
+- Titles sit at the top of the page; the line you are writing stays still while the page moves
+- Light and dark modes, nine pages, five lamps
 - Book and chapter titles above the text, with ornaments down the sides, each of which can be turned off
 - Spelling in American English, British English and French, with suggestions, and a list of your own words
 - Other words for the one you selected (English)
