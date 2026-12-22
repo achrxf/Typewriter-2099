@@ -1,6 +1,6 @@
 # Working on Typewriter 2099
 
-- Plain HTML, CSS and JavaScript with no build step. New files must also be listed in `sw.js`, and its cache name raised.
+- Plain HTML, CSS and JavaScript with no build step. New files must also be listed in `sw.js`, and its cache name raised. Raise the `?v=` number on the files in `index.html` to match, or devices mix old and new files for ten minutes.
 - Every new feature also gets a step in `STEPS` in `demo.js`, with example material in `build()` when it needs some, so that the tutorial always shows everything.
 - The tutorial is a separate book (`demo: true`). It must never write to the owner's books, shelf, backup folder or library.
 - The owner likes the writing page as it is: the rail, the carriage, the fan of light. Show a picture before changing that look.
