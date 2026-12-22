@@ -1,9 +1,10 @@
-/* The demo: a public-domain book with every tool at work on it, and a tour that opens them one by one.
+/* The tutorial: a public-domain book with every tool at work on it, and a tour that opens them one by one.
    When the app gains a feature, add one step to STEPS below: a title, a sentence or two, and what to open.
    If the feature needs example material, add it in build(). Nothing here ever touches the writer's own books. */
 function makeDemo(A){
 const {$,E,put,get,uid,toast}=A;
 const STEPS=[
+['Welcome','This tutorial is told through Notes from Underground, the favourite book of the person who made this app. Every tool here is real, so touch anything. Your own books stay as you left them.',()=>{A.toChapter(0,0)}],
 ['The writing page','The line you are writing stays still and the page moves behind it. The lamp follows each letter. Watch it type.',()=>{A.toChapter(A.B().chapters.length-1,'end');typeOut('\n    I am writing this only for myself, he wrote, and looked up to see who was reading.')}],
 ['One sentence at a time','Everything but the sentence you are on can be dimmed. This is in Settings, under Writing.',()=>{A.focusOn('sentence');A.toText(0,'I believe my liver is diseased.')}],
 ['Light and dark','Nine pages, five lamps, and a mode for the night. Ctrl D switches at any time.',()=>{A.toChapter(0,0);A.mode('dark');A.panel('settings','look')}],
@@ -11,6 +12,8 @@ const STEPS=[
 ['Chapters and parts','All 21 chapters of the book, in its two parts. Each has a summary and a stage. Drag them to change the order.',()=>{A.toChapter(11,0);A.left()}],
 ['Chapters as cards','The whole story on one table. Click a title to go to it, or edit the summary on its card.',()=>A.board()],
 ['People, places and ideas','What you need to remember while you write. The app counts the chapters where each person appears.',()=>{A.toChapter(13,0);A.panel('notes','people')}],
+['The scrap board','A surface with no edges, one for each book. Pin notes, write loose words, draw, add pictures and tie things together with string. Double-click to pin a note.',()=>{A.Scraps.open();A.Scraps.fit()}],
+['Worlds','Working on several books? Each has its own page, light, notes, board and shelf, and you step from one to the next. These are yours. The tutorial keeps out of them, so visit from the Menu once you leave.',()=>A.worldsTour()],
 ['Pictures','Add, paste or drop a picture in. On a wide page it hangs beside its line, and the text runs around it in the book. These were drawn by the app.',()=>{A.toText(11,'{picture');A.picture()}],
 ['The helper: spelling and slips','The last chapter is a scratch page with mistakes left in on purpose. Wrong words are underlined, and each slip has a fix. It uses fixed rules, not AI.',()=>{A.toChapter(last(),'end');A.panel('review','helper')}],
 ['Other words','Select a word and ask for others that could take its place.',()=>{A.select(last(),'dark');setTimeout(()=>on('Other words')&&A.synonyms(),500)}],
@@ -20,14 +23,14 @@ const STEPS=[
 ['Rhythm','One bar for each sentence, as tall as it is long. Click a bar to go to its sentence.',()=>{A.toChapter(0,0);A.panel('review','rhythm')}],
 ['Find and replace','Search the whole book at once. Before anything is replaced, the old text is kept as a version.',()=>A.find('wet snow')],
 ['Versions','A copy is kept each day you change a chapter. Here is the scratch page against an older version of itself.',()=>{A.toChapter(last(),0);A.panel('versions');A.compare()}],
-['Goals and sprints','Words a day, a book length and a date. The numbers here are made up for the demo. The slit on the carriage fills as you reach the day’s goal.',()=>{A.toChapter(0,0);A.panel('progress')}],
-['The reading view','The chapter set as a book, on paper, sepia or night. Listen reads it aloud.',()=>{A.toChapter(0,0);A.read()}],
-['The library','A place for your own PDFs and books. The files stay in this browser.',async()=>{await seedLib();if(on('The library'))A.Lib.open()}],
-['Marking a PDF','Highlights, underlines, notes and drawing. Select any text to add your own.',async()=>{await seedLib();if(on('Marking a PDF'))await A.Lib.show('demo-pdf',true)}],
-['Reading beside your page','Keep a book open while you write, and send passages to your notes.',async()=>{await seedLib();if(!on('Reading beside your page'))return;A.toChapter(last(),'end');await A.Lib.show('demo-book');if(on('Reading beside your page'))A.Lib.beside()}],
+['Goals and sprints','Words a day, a book length and a date. The numbers here are made up for the tutorial. The slit on the carriage fills as you reach the day’s goal.',()=>{A.toChapter(0,0);A.panel('progress')}],
+['The reading view','The chapter set as a book, on paper, sepia or night. Listen reads it aloud in a natural voice that lives inside the app.',()=>{A.toChapter(0,0);A.read()}],
+['The library','A place for your own PDFs and books. The files stay on this device.',async()=>{await seedLib();if(on('The library'))A.Lib.open()}],
+['Marking a PDF','Turn on Highlight and just drag over the words. Or select text first and choose from the bar at the bottom. You can also draw, and pin notes.',async()=>{await seedLib();if(on('Marking a PDF'))await A.Lib.show('demo-pdf',true)}],
+['Reading beside your page','Keep a book open while you write, send passages to your notes, or have it read to you.',async()=>{await seedLib();if(!on('Reading beside your page'))return;A.toChapter(last(),'end');await A.Lib.show('demo-book');if(on('Reading beside your page'))A.Lib.beside()}],
 ['Publish','Real pages, before you save. Choose the size, margins, lettering and ornaments, then save a PDF, a Word file or an e-book.',()=>A.publish(10)],
 ['Import and backup','Bring in Word, PDF, EPUB, Markdown or text. Keep a copy of your book in a folder or a backup file.',()=>{A.toChapter(0,0);A.panel('files')}],
-['That is everything','Ctrl K opens a menu of all of it. Look around and change anything you like: the demo starts fresh each time, and your own book is waiting where you left it.',()=>{A.toChapter(0,0);A.menu()}]];
+['That is everything','Ctrl K opens a menu of all of it. Look around and change anything you like: the tutorial starts fresh each time, and your own book is waiting where you left it. You will find it again in Settings, under General.',()=>{A.toChapter(0,0);A.menu()}]];
 let at=-1,tm=0,busy=false;const last=()=>A.B().chapters.findIndex(c=>c.id==='demo-scratch'),on=t=>at>=0&&STEPS[at][0]===t&&!$('tour').hidden;
 function typeOut(s){clearInterval(tm);let i=0;tm=setInterval(()=>{if(i>=s.length||document.activeElement!==$('ta')){clearInterval(tm);return}A.type(s[i++])},A.calm?0:48)}
 
@@ -47,6 +50,12 @@ function corner(w,h){const c=document.createElement('canvas');c.width=w;c.height
   x.fillStyle='#3d2413';x.fillRect(u*28,h*.7,u*66,h*.035);x.fillStyle='#241409';x.fillRect(u*32,h*.735,u*4,h*.265);x.fillRect(u*86,h*.735,u*4,h*.265);x.fillStyle='#e6d3ab';x.save();x.translate(u*50,h*.695);x.rotate(-.05);x.fillRect(-u*13,-u*1.6,u*26,u*1.8);x.fillStyle='#c9b488';x.fillRect(-u*11,-u*3,u*24,u*1.6);x.restore();x.fillStyle='#dcc79a';x.fillRect(u*72.5,h*.7-u*15,u*4.4,u*15);x.fillStyle='#ff9c34';x.beginPath();x.ellipse(u*74.7,h*.7-u*20,u*1.9,u*4.6,0,0,7);x.fill();x.fillStyle='#fff3c8';x.beginPath();x.ellipse(u*74.7,h*.7-u*19,u*.9,u*2.7,0,0,7);x.fill();return c}
 const PICS={democover:[()=>street(1000,1500,41),'','m','center'],demosnow:[()=>street(1400,860,9),'“Snow is falling today, yellow and dingy.”','l','center'],demoroom:[()=>corner(800,980),'The corner, underground','s','right']};
 
+/* the example scrap board */
+function scrapBoard(){const N=(id,x,y,w,c,r,t,f='hand',s=1)=>({id:'sb'+id,k:'note',x,y,w,c,r,t,f,s}),wave=(x,y,w,n,a)=>Array.from({length:n*8+1},(_,i)=>[x+w*i/(n*8),y+Math.sin(i*Math.PI/4)*a]),ring=(x,y,a,b)=>Array.from({length:44},(_,i)=>{const t=i/40*Math.PI*2-1.9;return[x+Math.cos(t)*a*(1+i*.0014),y+Math.sin(t)*b*(1+i*.002)]}),ink=(id,c,w,pts)=>({id:'sb'+id,k:'ink',c,w,pts});
+  return{x:0,y:0,z:1,bg:'cork',seen:true,items:[{id:'sbp1',k:'pic',p:'demosnow',x:330,y:20,w:356,h:209,r:-1.6},{id:'sbp2',k:'pic',p:'demoroom',x:1000,y:330,w:196,h:220,r:2.2},
+  N(1,20,60,240,'yellow',-2.4,'He is never named.\nNobody calls him anything, not even Liza. Keep it.'),N(2,60,320,250,'cream',1.6,'Part I is the voice.\nPart II is what the voice is hiding.'),N(3,770,40,230,'rose',2.2,'Liza sees through him.\nThat is what he cannot forgive.'),N(4,740,330,220,'blue',-1.4,'The dinner:\nfive o’clock.\nThey said six.\nNobody told him!'),N(5,370,340,270,'white',.8,'What does he want?\n  1. to be left alone\n  2. to be loved\n  3. to win\nHe cannot have all three.','type',.8),N(6,1060,70,210,'green',-2.8,'Ask: why does the snow come back every time he is ashamed?'),
+  {id:'sbt',k:'text',x:360,y:575,w:420,c:'white',r:0,t:'twice two makes five',f:'hand',s:2.1},ink('i1','red',4,ring(495,452,172,96)),ink('i2','white',4,wave(375,655,330,9,5)),ink('i3','blue',5,[[675,470],[690,462],[706,452],[722,440],[734,430]]),{id:'sbl1',k:'link',a:'sb3',b:'sbp2'},{id:'sbl2',k:'link',a:'sb1',b:'sbp1'},{id:'sbl3',k:'link',a:'sbp1',b:'sb3'},{id:'sbl4',k:'link',a:'sb4',b:'sbp1'}]}}
+
 /* the example book */
 async function build(){
   const T=await(await fetch('demo-book.json')).json(),now=Date.now(),D=864e5,P=(id,name,text)=>({id:'demo-'+id,name,text}),join=ps=>ps.map((p,i)=>(i?'\n':'')+(i&&p!=='#'&&ps[i-1]!=='#'?'    ':'')+p).join('');
@@ -60,6 +69,7 @@ async function build(){
     todo:[{id:'t1',text:'Check the officer scene against the map of the Nevsky',done:true},{id:'t2',text:'Does Liza speak too soon?',done:false}],
     people:[P(1,'Liza','Twenty. Came from Riga. Listens more than he expects, and sees more.'),P(2,'Simonov','A schoolfellow. Quiet, dutiful, lends him six roubles and regrets it.'),P(3,'Zverkov','The officer everybody admires. The farewell dinner is for him.'),P(4,'Apollon','The servant. Dignified, slow, and quite sure of winning.'),P(5,'Anton Antonitch Syetotchkin','His chief at the office. Receives on Tuesdays.'),P(6,'Trudolyubov','Tall, cold, honest, worships success.'),P(7,'Ferfitchkin','Small, loud, always borrowing from Zverkov.')],
     places:[P(11,'Nevsky','Where he walks on holidays, giving way to everyone.'),P(12,'Hôtel de Paris','The dinner, at five. Or at six.')],ideas:[P(21,'The narrator','He is never named. Keep it that way.')],offcuts:[P(31,'From Scratch page','I meant to say something kind here, and thought better of it.')],
+    board:scrapBoard(),
     design:{...Book.DEF,tfont:'decorative',orn:'vine',sides:true,mi:23,mo:22,cover:'democover',dedication:'Translated by Constance Garnett'},
     set:{...A.S(),hBook:true,hChap:true,hAuthor:false,hOrn:true,sides:true,check:true,dict:'en-GB',curly:true,fwd:false,focus:'none',mode:'light'}}}
 
@@ -70,13 +80,13 @@ let seeding=null;const seedLib=()=>seeding??=(async()=>{if(A.Lib.has('demo-pdf')
   if(a){const [x,y,w,h]=a.rects[0];m.push({id:uid(),k:'pen',c:'rose',n:'',t:'',p:a.p,at:now,pts:Array.from({length:40},(_,i)=>[.055+.012*Math.sin(i*.5),y-.01+i*.0035])},{id:uid(),k:'pin',c:'green',n:'Compare this opening with how the book ends.',t:'',p:a.p,x:.94,y:y+.12,at:now})}
   const blocks=[];B.chapters.slice(0,21).forEach(c=>{if(c.part)blocks.push({k:'h',l:1,r:[[c.part,0]]});blocks.push({k:'h',l:2,r:[[c.title,0]]});for(const p of Files.paras(c.text))blocks.push(p.brk?{k:'hr'}:p.pic?{k:'img',src:A.PICS.get(p.pic)}:{k:'p',r:p.runs.map(x=>[x.t,x.i?1:0])})});
   const seg=(q,c,n='')=>{const i=blocks.findIndex(b=>b.r?.map(r=>r[0]).join('').includes(q));if(i<0)return[];const s=blocks[i].r.map(r=>r[0]).join('').indexOf(q);return[{id:uid(),k:'hl',c,n,t:q,segs:[[i,s,s+q.length]],at:now}]};
-  await A.Lib.seed([{id:'demo-pdf',name:'Underground, two chapters',author:B.author,type:'pdf',pages:L.pages.length,cover:A.PICS.get('demoroom'),data:blob,marks:m},{id:'demo-book',name:'Notes from Underground',author:B.author,type:'book',cover:A.PICS.get('democover'),data:blocks,marks:[...seg('I am a spiteful man.','amber','He keeps coming back to this word.'),...seg('I am an unattractive man.','green')]}]);$('toast').hidden=true})().catch(e=>{console.warn(e);seeding=null;toast('The demo library could not be made')});
+  await A.Lib.seed([{id:'demo-pdf',name:'Underground, two chapters',author:B.author,type:'pdf',pages:L.pages.length,cover:A.PICS.get('demoroom'),data:blob,marks:m},{id:'demo-book',name:'Notes from Underground',author:B.author,type:'book',cover:A.PICS.get('democover'),data:blocks,marks:[...seg('I am a spiteful man.','amber','He keeps coming back to this word.'),...seg('I am an unattractive man.','green')]}]);$('toast').hidden=true})().catch(e=>{console.warn(e);seeding=null;toast('The tutorial’s library could not be made')});
 
 /* ---------- coming in, going round, going out ---------- */
-async function enter(){if(busy)return;busy=true;A.busy('Setting up the demo');try{const b=await build();await put('demoFrom',A.B().id);A.closeAll();await A.openBook(b);dress();$('toast').hidden=true;step(0)}catch(e){console.warn(e);toast('The demo could not be loaded')}busy=false}
+async function enter(){if(busy)return;busy=true;A.busy('Setting up the tutorial');try{const b=await build();await put('demoFrom',A.B().id);put('seenTour',1).catch(()=>{});A.closeAll();await A.openBook(b);dress();$('toast').hidden=true;step(0)}catch(e){console.warn(e);toast('The tutorial could not be loaded')}busy=false}
 async function leave(){if(busy)return;busy=true;clearInterval(tm);at=-1;$('tour').hidden=true;try{A.closeAll();await seeding;await A.Lib.unseed();seeding=null;const id=await get('demoFrom').catch(()=>null);await A.back(id);for(const k of ['book:demo',...Object.keys(PICS).map(k=>'pic:'+k)])await put(k,null);for(const k in PICS)A.PICS.delete(k);dress();toast('Back in your own book')}catch(e){console.warn(e);toast('Reload the page to get back to your book')}busy=false}
-function dress(){const d=!!A.B().demo;$('bDemo').textContent=d?'Leave demo':'Demo';$('bDemo').hidden=!d&&!A.S().bDemo;$('bTour').hidden=!d||!$('tour').hidden;document.body.classList.toggle('indemo',d);if(!d)$('tour').hidden=true}
-async function step(n){clearInterval(tm);at=Math.max(0,Math.min(STEPS.length-1,n));const [t,d,go]=STEPS[at],T=$('tour');T.innerHTML=`<header><select aria-label="Go to a step">${STEPS.map((s,i)=>`<option value="${i}" ${i===at?'selected':''}>${i+1}. ${E(s[0])}</option>`).join('')}</select><button class="close" data-t="hide" aria-label="Hide the tour">×</button></header><p>${E(d)}</p><footer><button class="b" data-t="back" ${at?'':'disabled'}>Back</button><button class="b main" data-t="${at<STEPS.length-1?'next':'leave'}">${at<STEPS.length-1?'Next':'Leave demo'}</button></footer>`;T.hidden=false;$('bTour').hidden=true;A.closeAll();A.plain();try{await go()}catch(e){console.warn(e)}}
+function dress(){const d=!!A.B().demo;$('bDemo').hidden=!d;$('bTour').hidden=!d||!$('tour').hidden;document.body.classList.toggle('indemo',d);if(!d)$('tour').hidden=true}
+async function step(n){clearInterval(tm);at=Math.max(0,Math.min(STEPS.length-1,n));const [t,d,go]=STEPS[at],T=$('tour');T.innerHTML=`<header><select aria-label="Go to a step of the tutorial">${STEPS.map((s,i)=>`<option value="${i}" ${i===at?'selected':''}>${i+1}. ${E(s[0])}</option>`).join('')}</select><button class="close" data-t="hide" aria-label="Hide the tour">×</button></header><p>${E(d)}</p><footer><button class="b" data-t="back" ${at?'':'disabled'}>Back</button><button class="b main" data-t="${at<STEPS.length-1?'next':'leave'}">${at<STEPS.length-1?'Next':'Leave tutorial'}</button></footer>`;T.hidden=false;$('bTour').hidden=true;A.closeAll();A.plain();try{await go()}catch(e){console.warn(e)}}
 $('tour').addEventListener('click',e=>{const k=e.target.closest('[data-t]')?.dataset.t;if(k==='next')step(at+1);if(k==='back')step(at-1);if(k==='leave')leave();if(k==='hide'){clearInterval(tm);$('tour').hidden=true;$('bTour').hidden=false;A.focus()}});
 $('tour').addEventListener('change',e=>step(+e.target.value));$('bDemo').onclick=()=>A.B().demo?leave():enter();$('bTour').onclick=()=>step(Math.max(0,at));
 return{enter,leave,dress,steps:STEPS.length,step,showing:()=>!$('tour').hidden}}

@@ -15,11 +15,13 @@ A quiet place to write a novel. One lit page, a steel rail, and a small carriage
 
 ## The book
 
-- Several books; chapters and parts, also laid out as cards; notes for people, places and ideas; a drawer for cuts
+- Worlds: every book has its own page, light, notes, scrap board and shelf, with six moods to begin from
+- A scrap board for each book: notes, loose words, drawing, pictures and string, saved as a picture if you like
+- Chapters and parts, also laid out as cards; notes for people, places and ideas; a drawer for cuts
 - Automatic daily versions of each chapter, plus your own, and a comparison that shows what changed
 - Review: a helper for spelling and slips, loose ends and to dos, a watch list, close repeats, sentence rhythm
 - Daily goal, book length and deadline, sprints
-- Reading view on paper, sepia or night, which can read aloud
+- Reading view on paper, sepia or night, which reads aloud in a natural voice that runs inside the app (two English voices, downloaded once)
 
 ## Library
 
@@ -27,7 +29,7 @@ A quiet place to write a novel. One lit page, a steel rail, and a small carriage
 - Highlight and underline in four colours, write notes, draw and pin notes on PDF pages
 - Contents, search, and your place kept for each book
 - Send a passage to your notes; save the PDF with its marks as real annotations, or the marks as text
-- Library files stay in this browser. A backup folder also receives `Reading notes.md`, but not the files themselves
+- Library files stay on this device. A backup folder also receives `Reading notes.md`, but not the files themselves
 
 ## Publish
 
@@ -40,18 +42,18 @@ Choose the page size, margins, typeface, title lettering, ornaments and what to 
 
 `Ctrl K` opens a menu of everything.
 
-## Demo
+## Tutorial
 
-The Demo button opens *Notes from Underground* (Fyodor Dostoevsky, translated by Constance Garnett, 1918, public domain; text from the Standard Ebooks edition, CC0) with every tool at work on it, and a tour of each. It is a separate book that starts fresh each time and never touches your own. Hide the button in Settings, General. A new feature gets a new step in `STEPS` in `demo.js`.
+The tutorial, in Settings under General, opens *Notes from Underground* (Fyodor Dostoevsky, translated by Constance Garnett, 1918, public domain; text from the Standard Ebooks edition, CC0) with every tool at work on it, and a tour of each. It is a separate book that starts fresh each time and never touches your own. A new feature gets a new step in `STEPS` in `demo.js`.
 
 ## Put it online
 
-Settings > Pages > Deploy from a branch > `main`, `/ (root)`. The browser can then install it like an app, and it works offline.
+Settings > Pages > Deploy from a branch > `main`, `/ (root)`. It can then be installed like an app, and it works offline.
 
 ## Where the writing is kept
 
-In the browser's storage on your device. It is never uploaded and never enters this repository. Clearing browser data erases it, so choose a backup folder (Chrome or Edge) or download backups under Import and backup. Do not commit your backups to a public repository.
+On your device. It is never uploaded and never enters this repository. Clearing the site's data erases it, so choose a backup folder (Chrome or Edge) or download backups under Import and backup. Do not commit your backups to a public repository.
 
 ## Files
 
-`app.js` the app, `book.js` page layout and PDF, `files.js` Word, EPUB and import, `lib.js` the library, `demo.js` and `demo-book.json` the demo, `ornaments.js` the drawn ornaments, `spell.js` the spelling worker, `sw.js` offline use. No build step. `vendor` holds pdf-lib, fontkit, pdf.js, nspell, the dictionaries and a word list from WordNet; `fonts` holds the typefaces. Their licences are in `vendor/licenses` and `fonts/licenses`.
+`app.js` the app, `book.js` page layout and PDF, `files.js` Word, EPUB and import, `lib.js` the library, `board.js` the scrap board, `voice.js` and `voice-worker.js` reading aloud, `voices` the two voices, `demo.js` and `demo-book.json` the tutorial, `ornaments.js` the drawn ornaments, `spell.js` the spelling worker, `sw.js` offline use. No build step. `vendor` holds pdf-lib, fontkit, pdf.js, nspell, the dictionaries and a word list from WordNet; `fonts` holds the typefaces. Their licences are in `vendor/licenses` and `fonts/licenses`.
