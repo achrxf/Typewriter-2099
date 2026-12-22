@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Typewriter 2099</title>
-<meta name="claude:search" content="A quiet writing app for novels. You type on one lit page above a steel rail, with a small carriage and a fan of lamplight that follow each letter. Chapters, notes, versions, spelling help, pictures, goals and a reading view stay hidden until needed. Books are laid out in real pages with ornaments and saved as PDF, Word or EPUB. Light and dark, minimal look; typewriter mode, distraction-free editor.">
-<meta name="theme-color" content="#8d8e9c">
+<meta name="claude:search" content="A quiet writing app for novels, lit by candlelight. Words are typed on one page along a thread that glows as you write, and ornaments at the sides turn gold as the daily goal is reached. Holds chapters, notes, versions, spelling help and pictures, saves books as PDF, Word or EPUB, and has a library for reading and marking up PDFs and e-books beside the page. Distraction-free editor, light and dark.">
+<meta name="theme-color" content="#a09a91">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -18,19 +18,21 @@
   <div id="grain"></div>
   <div id="win"><div id="mover" class="mv"><header id="phead"></header><div id="mirror" aria-hidden="true"></div><textarea id="ta" aria-label="Your page" spellcheck="false" autocapitalize="sentences" autocomplete="off"></textarea></div></div>
   <p id="hint" class="mv" hidden>Start writing.</p>
-  <div id="rail" class="mv" aria-hidden="true"><i id="sprintbar"></i></div>
-  <div id="head" class="mv" aria-hidden="true"><div id="caret"></div><div id="spark"></div><div id="puck"><i><b id="fill"></b></i></div></div>
+  <div id="wire" class="mv" aria-hidden="true"><i id="lit"></i></div>
+  <div id="head" class="mv" aria-hidden="true"><div id="caret"></div><div id="spark"></div><div id="puck"></div></div>
 </main>
 
+<i id="sprintbar" aria-hidden="true"></i>
 <nav id="top" aria-label="Writing tools">
-  <button id="bBook" aria-expanded="false" title="Chapters"><span id="tChap"></span></button>
-  <button id="bProg" aria-expanded="false" title="Progress"><span id="tCount"></span></button>
+  <button id="bChap" aria-expanded="false" title="Chapters (Ctrl B)"><span id="tChap"></span></button>
+  <button id="bCount" aria-expanded="false" title="Progress" hidden><span id="tCount"></span></button>
   <span class="gap"></span>
-  <button data-open="notes">Notes</button>
-  <button data-open="review">Review</button>
-  <button id="bRead">Read</button>
-  <button data-act="publish">Publish</button>
-  <button data-open="settings">Settings</button>
+  <button id="bNotes" data-open="notes" hidden>Notes</button>
+  <button id="bReview" data-open="review" hidden>Review</button>
+  <button id="bRead" hidden>Read</button>
+  <button id="bLib" hidden>Library</button>
+  <button id="bPub" data-act="publish" hidden>Publish</button>
+  <button id="bSet" data-open="settings" hidden>Settings</button>
   <button id="bMode"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.8a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"/></svg></button>
   <button id="bMenu" title="Everything, by name (Ctrl K)">Menu</button>
 </nav>
@@ -44,11 +46,17 @@
 <section id="board" aria-label="Chapters as cards" hidden><header><button data-act="endboard">Back to writing</button><h2>Chapters</h2></header><div id="cards"></div></section>
 <section id="pub" aria-label="Publish" hidden><div id="pside"><header><button id="pBack">Back to writing</button></header><div id="popt"></div><footer><button class="b main" data-act="x" data-x="pdf">PDF</button><button class="b" data-act="x" data-x="docx">Word</button><button class="b" data-act="x" data-x="epub">E-book</button></footer></div><div id="pview"><div id="pages"></div><nav aria-label="Pages"><button class="b" id="pprev" data-act="pgo" data-v="-1">Previous</button><span id="pinfo"></span><button class="b" id="pnext" data-act="pgo" data-v="1">Next</button></nav></div></section>
 <input type="file" id="fImp" multiple hidden aria-label="Choose files"><input type="file" id="fPic" accept="image/*" multiple hidden aria-label="Choose pictures"><input type="file" id="fCov" accept="image/*" hidden aria-label="Choose a cover">
+<section id="lib" aria-label="Library" hidden><header><button id="lBack">Back to writing</button><h2>Library</h2><span class="gap"></span><button class="b main" id="lAdd">Add a book or PDF</button></header><div id="lgrid"></div></section>
+<section id="doc" aria-label="Reading" hidden><header><button id="dBack">Library</button><span id="dTitle"></span><button id="dLess" aria-label="Smaller">−</button><button id="dMore" aria-label="Larger">+</button><button id="dPen" aria-pressed="false">Draw</button><button id="dPin" aria-pressed="false">Note</button><button id="dSide" aria-expanded="false">Marks</button><button id="dDock" aria-pressed="false">Beside my page</button><button id="dMenu" aria-expanded="false">More</button></header><div id="dwrap"><div id="dscroll" tabindex="0"><div id="dbody"></div></div><aside id="dpanel" hidden></aside></div><div id="dtools" hidden></div><footer id="dfoot"><span id="dpos"></span><input type="range" id="dgo" min="0" max="1000" value="0" aria-label="Place in the book"></footer></section>
+<div id="lpill" role="toolbar" aria-label="Mark the selected text" hidden></div>
+<div id="mk" hidden></div>
+<input type="file" id="fLib" accept=".pdf,.epub,.docx,.md,.txt" multiple hidden aria-label="Choose books">
 <div id="lock" hidden><div><h2>Your book is open in another tab</h2><p>Writing in two places at once could lose words, so this tab is resting.</p><button id="bTake">Write here instead</button></div></div>
 <div id="toast" role="status" hidden></div>
 <script src="files.js"></script>
 <script src="ornaments.js"></script>
 <script src="book.js"></script>
+<script src="lib.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

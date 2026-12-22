@@ -1,10 +1,11 @@
 # Typewriter 2099
 
-A quiet place to write a novel. One lit page, a steel rail, and a small carriage whose lamp follows every letter. Everything else stays out of sight until you ask for it. No account, no server, no AI.
+A quiet place to write a novel, by candlelight. One page, a thread that glows under the words you have written, and a small gem that marks your place. The ornaments at the sides turn gold as you reach the day's goal. Everything else waits in the Menu. No account, no server, no AI.
 
 ## Writing
 
-- The line you are writing stays still while the page moves; light and dark modes, eight pages, five lamps
+- Titles sit at the top of the page; the line walks down as you write, then rests while the page moves
+- Light and dark modes, eight pages, five lights, four markers
 - Book and chapter titles above the text, with ornaments down the sides, each of which can be turned off
 - Spelling in American English, British English and French, with suggestions, and a list of your own words
 - Other words for the one you selected (English)
@@ -19,6 +20,14 @@ A quiet place to write a novel. One lit page, a steel rail, and a small carriage
 - Review: a helper for spelling and slips, loose ends and to dos, a watch list, close repeats, sentence rhythm
 - Daily goal, book length and deadline, sprints
 - Reading view on paper, sepia or night, which can read aloud
+
+## Library
+
+- Read PDF, EPUB, Word, Markdown and text files, full screen or beside the page you are writing
+- Highlight and underline in four colours, write notes, draw and pin notes on PDF pages
+- Contents, search, and your place kept for each book
+- Send a passage to your notes; save the PDF with its marks as real annotations, or the marks as text
+- Library files stay in this browser. A backup folder also receives `Reading notes.md`, but not the files themselves
 
 ## Publish
 
@@ -41,4 +50,4 @@ In the browser's storage on your device. It is never uploaded and never enters t
 
 ## Files
 
-`app.js` the app, `book.js` page layout and PDF, `files.js` Word, EPUB and import, `ornaments.js` the drawn ornaments, `spell.js` the spelling worker, `sw.js` offline use. No build step. `vendor` holds pdf-lib, fontkit, pdf.js, nspell, the dictionaries and a word list from WordNet; `fonts` holds the typefaces. Their licences are in `vendor/licenses` and `fonts/licenses`.
+`app.js` the app, `book.js` page layout and PDF, `files.js` Word, EPUB and import, `lib.js` the library, `ornaments.js` the drawn ornaments, `spell.js` the spelling worker, `sw.js` offline use. No build step. `vendor` holds pdf-lib, fontkit, pdf.js, nspell, the dictionaries and a word list from WordNet; `fonts` holds the typefaces. Their licences are in `vendor/licenses` and `fonts/licenses`.
