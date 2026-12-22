@@ -1,0 +1,6 @@
+/* Works offline: always tries the network first, so updates arrive, then the saved copy. */
+const C='typewriter-2099',A=['./','index.html','app.css','app.js','files.js','manifest.webmanifest','icon-192.png','icon-512.png','fonts/courier-prime-latin-400-normal.woff2','fonts/eb-garamond-latin-400-normal.woff2','fonts/ibm-plex-mono-latin-400-normal.woff2','fonts/im-fell-english-latin-400-normal.woff2','fonts/instrument-sans-latin-400-normal.woff2','fonts/instrument-sans-latin-500-normal.woff2','fonts/instrument-sans-latin-600-normal.woff2','fonts/instrument-sans-latin-ext-400-normal.woff2','fonts/instrument-sans-latin-ext-500-normal.woff2','fonts/instrument-sans-latin-ext-600-normal.woff2','fonts/literata-latin-400-normal.woff2','fonts/special-elite-latin-400-normal.woff2'];
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(A)))});
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
+  e.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(r.ok){const k=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(e.request,k)))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||Response.error())))});
