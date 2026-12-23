@@ -5,6 +5,7 @@ function makeDemo(A){
 const {$,E,put,get,uid,toast}=A;
 const STEPS=[
 ['Welcome','This tutorial is told through Notes from Underground, the favourite book of the person who made this app. Every tool here is real, so touch anything. Your own books stay as you left them.',()=>{A.toChapter(0,0)}],
+['The front room','Where the app opens. Your page is on the left, exactly where you stopped: press Enter, or just start typing. On the right is a door to every other part, and below is something you have not tried yet. Ctrl H brings you back here.',()=>{A.toChapter(0,0);A.home()}],
 ['The writing page','The line you are writing stays still and the page moves behind it. The lamp follows each letter. Watch it type.',()=>{A.toChapter(A.B().chapters.length-1,'end');typeOut('\n    I am writing this only for myself, he wrote, and looked up to see who was reading.')}],
 ['One sentence at a time','Everything but the sentence you are on can be dimmed. This is in Settings, under Writing.',()=>{A.focusOn('sentence');A.toText(0,'I believe my liver is diseased.')}],
 ['Light and dark','Nine pages, five lamps, and a mode for the night. Ctrl D switches at any time.',()=>{A.toChapter(0,0);A.mode('dark');A.panel('settings','look')}],
@@ -14,7 +15,7 @@ const STEPS=[
 ['People, places and ideas','What you need to remember while you write. The app counts the chapters where each person appears.',()=>{A.toChapter(13,0);A.panel('notes','people')}],
 ['The scrap board','A surface with no edges, one for each book. Pin notes, write loose words, draw, add pictures and tie things together with string. Double-click to pin a note.',()=>{A.Scraps.open();A.Scraps.fit()}],
 ['Worlds','Working on several books? Each has its own page, light, notes, board and shelf, and you step from one to the next. These are yours. The tutorial keeps out of them, so visit from the Menu once you leave.',()=>A.worldsTour()],
-['Music and ambience','Hours of piano for different moods, and rain, wind or a fire to sit beside. Each book keeps its own. Try Wet snow while you read this page. Ctrl M pauses it.',()=>{A.toChapter(11,0);A.panel('sound')}],
+['Music and ambience','Hours of piano for different moods, and rain, wind or a fire to sit beside. Each book keeps its own. The arrow beside a set keeps it on this device for when you are offline. Ctrl M pauses it.',()=>{A.toChapter(11,0);A.panel('sound')}],
 ['Pictures','Add, paste or drop a picture in. On a wide page it hangs beside its line, and the text runs around it in the book. These were drawn by the app.',()=>{A.toText(11,'{picture');A.picture()}],
 ['The helper: spelling and slips','The last chapter is a scratch page with mistakes left in on purpose. Wrong words are underlined, and each slip has a fix. It uses fixed rules, not AI.',()=>{A.toChapter(last(),'end');A.panel('review','helper')}],
 ['Other words','Select a word and ask for others that could take its place.',()=>{A.select(last(),'dark');setTimeout(()=>on('Other words')&&A.synonyms(),500)}],

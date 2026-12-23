@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="app.css?v=13">
+<link rel="stylesheet" href="app.css?v=15">
 </head>
 <body>
 <main id="stage">
@@ -24,6 +24,7 @@
 </main>
 
 <nav id="top" aria-label="Writing tools">
+  <button id="bHome" title="Front room (Ctrl H)" aria-label="Front room"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 17.2V5.4C5 3.5 7 2.4 10 2.4s5 1.1 5 3v11.8M2.6 17.2h14.8M12.2 10.3v.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   <button id="bChap" aria-expanded="false" title="Chapters (Ctrl B)"><span id="tChap"></span></button>
   <button id="bCount" aria-expanded="false" title="Progress" hidden><span id="tCount"></span></button>
   <span class="gap"></span>
@@ -42,6 +43,7 @@
   <button id="bMenu" title="Everything, by name (Ctrl K)">Menu</button>
 </nav>
 
+<section id="home" aria-label="Front room" hidden></section>
 <aside id="left" class="sheet" aria-label="Chapters" hidden></aside>
 <aside id="right" class="sheet" aria-label="Tools" hidden></aside>
 <div id="pill" role="toolbar" aria-label="Selected text" hidden><button data-act="italic">Italic</button><button data-act="offcut">Move to offcuts</button><button data-act="synonyms">Other words</button><button data-act="later">Come back to</button><button data-act="topin">Pin to board</button><button data-act="findsel">Find</button></div>
@@ -63,14 +65,15 @@
 <div id="ask" hidden></div>
 <div id="lock" hidden><div><h2>Your book is open in another tab</h2><p>Writing in two places at once could lose words, so this tab is resting.</p><button id="bTake">Write here instead</button></div></div>
 <div id="toast" role="status" hidden></div>
-<script src="files.js?v=13"></script>
-<script src="ornaments.js?v=13"></script>
-<script src="book.js?v=13"></script>
-<script src="sound.js?v=13"></script>
-<script src="voice.js?v=13"></script>
-<script src="board.js?v=13"></script>
-<script src="lib.js?v=13"></script>
-<script src="demo.js?v=13"></script>
-<script src="app.js?v=13"></script>
+<script src="files.js?v=15"></script>
+<script src="ornaments.js?v=15"></script>
+<script src="book.js?v=15"></script>
+<script src="sound.js?v=15"></script>
+<script src="voice.js?v=15"></script>
+<script src="board.js?v=15"></script>
+<script src="lib.js?v=15"></script>
+<script src="home.js?v=15"></script>
+<script src="demo.js?v=15"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

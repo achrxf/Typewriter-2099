@@ -2,6 +2,10 @@
 
 A quiet place to write a novel. One lit page, a steel rail, and a small carriage whose lamp follows every letter. Everything else waits in the Menu. No account, no server, no AI.
 
+## The front room
+
+The app opens on your book as you left it, beside doors to everything else and one thing you have not tried yet. Start typing and you are on the page. Settings, General, can open the page directly instead.
+
 ## Writing
 
 - Titles sit at the top of the page; the line you are writing stays still while the page moves
@@ -21,7 +25,7 @@ A quiet place to write a novel. One lit page, a steel rail, and a small carriage
 - Automatic daily versions of each chapter, plus your own, and a comparison that shows what changed
 - Review: a helper for spelling and slips, loose ends and to dos, a watch list, close repeats, sentence rhythm
 - Daily goal, book length and deadline, sprints
-- Reading view on paper, sepia or night, which reads aloud in a natural voice that runs inside the app (two English voices, downloaded once)
+- Reading view on paper, sepia or night, which reads aloud in a natural voice that runs inside the app (eight English voices, downloaded once)
 
 ## Library
 
@@ -56,7 +60,7 @@ On your device. It is never uploaded and never enters this repository. Clearing 
 
 ## Files
 
-`app.js` the app, `book.js` page layout and PDF, `files.js` Word, EPUB and import, `lib.js` the library, `board.js` the scrap board, `voice.js` and `voice-worker.js` reading aloud, `voices` the two voices, `demo.js` and `demo-book.json` the tutorial, `ornaments.js` the drawn ornaments, `spell.js` the spelling worker, `sw.js` offline use. No build step. `vendor` holds pdf-lib, fontkit, pdf.js, nspell, the dictionaries and a word list from WordNet; `fonts` holds the typefaces. Their licences are in `vendor/licenses` and `fonts/licenses`.
+`app.js` the app, `home.js` the front room, `sound.js` music and ambience, `book.js` page layout and PDF, `files.js` Word, EPUB and import, `lib.js` the library, `board.js` the scrap board, `voice.js` and `voice-worker.js` reading aloud, `voices` the voices, `demo.js` and `demo-book.json` the tutorial, `ornaments.js` the drawn ornaments, `spell.js` the spelling worker, `sw.js` offline use. No build step. `vendor` holds pdf-lib, fontkit, pdf.js, nspell, the dictionaries and a word list from WordNet; `fonts` holds the typefaces. Their licences are in `vendor/licenses` and `fonts/licenses`.
 
 ## The Windows app
 
@@ -65,5 +69,7 @@ On your device. It is never uploaded and never enters this repository. Clearing 
 The program connects to this page only: for new versions, voices and piano. Nothing you write is sent anywhere.
 
 ## Music
+
+Fifteen sets of classical piano for different moods, about 50 minutes each, with rain, wind, fire and other rooms to put beneath. The arrow beside a set keeps it for offline use; one button keeps them all (about 420 MB).
 
 Piano performances by Bernd Krueger (piano-midi.de), CC BY-SA 3.0 DE, rendered for this app; the recordings in `music/` carry the same licence. Piano sound: Salamander Grand by Alexander Holm, CC BY 3.0. The ambience is generated in the app.

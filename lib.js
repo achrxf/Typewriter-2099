@@ -148,7 +148,7 @@ async function savePdf(){const d=D;A.busy('Adding your marks');try{await Book.sc
 /* ---------- keys ---------- */
 const full=()=>!$('lib').hidden||(!page().hidden&&(!docked||page().contains(document.activeElement)));
 page().addEventListener('keydown',e=>{const c=(e.ctrlKey||e.metaKey)&&!e.altKey,k=e.key.toLowerCase();if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(c&&k==='z'){e.preventDefault();undo()}});
-return{start,open,dock:dockW,allNotes,
+return{start,open,dock:dockW,allNotes,all:()=>L,
 has:id=>L.some(m=>m.id===id),hide(){if(D)close();else{page().hidden=true;if(docked)undock()}$('lib').hidden=true},beside(){if(D&&!docked&&innerWidth>1000)dock()},
 async show(id,panel){const m=L.find(x=>x.id===id);if(!m)return;await read(m);if(panel&&D&&innerWidth>760){tab='marks';$('dpanel').hidden=false;$('dSide').setAttribute('aria-expanded',true);await side(true);refit();const f=[...D.marks].sort((a,b)=>order(a)-order(b))[0];if(f&&D.pages)goto([f.p,.18])}},
 async seed(items){for(const {data,marks,...m} of items){await put('doc:'+m.id,data);await put('ann:'+m.id,marks);const cover=await thumb(m.cover);L=L.filter(x=>x.id!==m.id);L.push({...m,cover,demo:true,added:Date.now(),at:0,marks:marks.length})}await saveIndex()},
