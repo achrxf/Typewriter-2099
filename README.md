@@ -38,7 +38,7 @@ Most texts and all cover pictures come from [Standard Ebooks](https://standardeb
 - Listen to any book or PDF; the sentence being read is lit on the page
 - Read PDF, EPUB, Word, Markdown and text files, full screen or beside the page you are writing
 - Highlight and underline in four colours, write notes, draw and pin notes on PDF pages
-- Contents, search, and your place kept for each book
+- Contents, search, bookmarks, and your place kept for each book
 - Send a passage to your notes; save the PDF with its marks as real annotations, or the marks as text
 - Library files stay on this device. A backup folder also receives `Reading notes.md`, but not the files themselves
 

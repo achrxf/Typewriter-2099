@@ -387,3 +387,5 @@ input[type=range]{-webkit-appearance:none;appearance:none;background:none;--v:50
 body:has(#tour:not([hidden])) #ask:has(.vbox){z-index:24}
 .vopt select{width:100%;min-height:44px;padding:8px 10px;border-radius:11px;border:1px solid var(--line);background:var(--ui);color:inherit}.vr{min-height:66px}.fan .pc{padding:9px 8px}.fan .pc b{font:400 13.5px/1.15 "P garamond",Georgia,serif;margin:0}.fan .pc em{display:none}
 @media(max-width:620px){#lib>header h2{display:none}#lib>header{justify-content:space-between}}
+.rib{position:absolute;width:20px;height:46px;background:#a8323a;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);pointer-events:none;z-index:2;opacity:.92}.bmrow{display:flex;align-items:flex-start}.bmrow .it-row{flex:1;margin:0;min-width:0;border-left:4px solid #a8323a;border-radius:0 10px 10px 0}.bmrow{margin:0 0 8px}.bmrow em{display:block;margin-top:3px;color:var(--dim);font-size:14px}.bmx{min-width:38px;min-height:40px;border-radius:10px;color:var(--dim);font-size:19px}.bmx:hover{background:var(--ui2)}
+.bmrow em{font-style:normal}#dpanel .seg{flex-wrap:wrap}#dpanel .seg button{font-size:14px;padding:4px 5px}
