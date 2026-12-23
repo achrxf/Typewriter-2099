@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="app.css?v=15">
+<link rel="stylesheet" href="app.css?v=17">
 </head>
 <body>
 <main id="stage">
@@ -49,14 +49,14 @@
 <div id="pill" role="toolbar" aria-label="Selected text" hidden><button data-act="italic">Italic</button><button data-act="offcut">Move to offcuts</button><button data-act="synonyms">Other words</button><button data-act="later">Come back to</button><button data-act="topin">Pin to board</button><button data-act="findsel">Find</button></div>
 <div id="pop" hidden></div>
 <div id="pal" hidden><div role="dialog" aria-label="Menu"><input id="palq" type="text" placeholder="Go to a chapter or find a tool" autocomplete="off" aria-label="Search the menu"><div id="pall" role="listbox"></div></div></div>
-<section id="reader" aria-label="Reading view" hidden><header><button id="rBack">Back to writing</button><span id="rTitle"></span><button id="rScope">Whole book</button><button id="rListen">Listen</button><select id="rRate" aria-label="Reading speed"><option value="80">Slow</option><option value="95">Normal</option><option value="115">Quick</option><option value="140">Fast</option></select><button id="rLess" aria-label="Smaller text">A−</button><button id="rMore" aria-label="Larger text">A+</button><button id="rLook">Paper</button></header><article id="rbody"></article></section>
+<section id="reader" aria-label="Reading view" hidden><header><button id="rBack">Back to writing</button><span id="rTitle"></span><button id="rScope">Whole book</button><button id="rListen">Listen</button><button id="rVoice" title="Who should read?">Voice</button><select id="rRate" aria-label="Reading speed"><option value="80">Slow</option><option value="95">Normal</option><option value="115">Quick</option><option value="140">Fast</option></select><button id="rLess" aria-label="Smaller text">A−</button><button id="rMore" aria-label="Larger text">A+</button><button id="rLook">Paper</button></header><article id="rbody"></article></section>
 <section id="board" aria-label="Chapters as cards" hidden><header><button data-act="endboard">Back to writing</button><h2>Chapters</h2></header><div id="cards"></div></section>
 <section id="pub" aria-label="Publish" hidden><div id="pside"><header><button id="pBack">Back to writing</button></header><div id="popt"></div><footer><button class="b main" data-act="x" data-x="pdf">PDF</button><button class="b" data-act="x" data-x="docx">Word</button><button class="b" data-act="x" data-x="epub">E-book</button></footer></div><div id="pview"><div id="pages"></div><nav aria-label="Pages"><button class="b" id="pprev" data-act="pgo" data-v="-1">Previous</button><span id="pinfo"></span><button class="b" id="pnext" data-act="pgo" data-v="1">Next</button></nav></div></section>
 <input type="file" id="fImp" multiple hidden aria-label="Choose files"><input type="file" id="fPic" accept="image/*" multiple hidden aria-label="Choose pictures"><input type="file" id="fCov" accept="image/*" hidden aria-label="Choose a cover">
 <section id="worlds" aria-label="Worlds" hidden><header><button id="wBack">Back to writing</button><h2>Worlds</h2></header><p class="note">Every book has its own page, light, notes, scrap board and shelf.</p><div id="wgrid"></div><div id="wgone"></div><div id="wnew" hidden><div role="dialog" aria-label="A new world"><h2>A new world</h2><label class="f"><span>What is the book called?</span><input type="text" id="wName" placeholder="Untitled"></label><p class="note">Its first mood. You can change everything later.</p><div id="wmoods" class="moods"></div><div class="acts"><button class="b main" data-act="newbook">Begin</button><button class="b" id="wNo">Not now</button></div></div></div></section>
 <section id="scraps" aria-label="Scrap board" hidden><header class="bars"><button id="sBack">Back to writing</button><h2 id="sTitle"></h2><span class="gap"></span><select id="sBg" aria-label="Surface"></select><button id="sFit">Show all</button><button id="sOut" aria-label="Smaller">−</button><span id="szoom"></span><button id="sIn" aria-label="Larger">+</button><button id="sSave">Save as picture</button></header><div id="sview" tabindex="0"><div id="sworld"><svg id="sink" aria-hidden="true"></svg></div><p id="sempty" hidden>Double-click anywhere to pin a note.</p></div><div id="sopts" class="bars" hidden></div><div id="spull" class="bars" hidden></div><div id="stools" class="bars" role="toolbar" aria-label="Board tools"></div></section>
-<section id="lib" aria-label="Library" hidden><header><button id="lBack">Back to writing</button><h2>Library</h2><div id="lwho" class="seg" hidden></div><span class="gap"></span><button class="b main" id="lAdd">Add a book or PDF</button></header><div id="lgrid"></div></section>
-<section id="doc" aria-label="Reading" hidden><header><button id="dBack">Library</button><span id="dTitle"></span><button id="dLess" aria-label="Smaller">−</button><button id="dMore" aria-label="Larger">+</button><button id="dListen">Listen</button><button id="dHl" aria-pressed="false">Highlight</button><button id="dPen" aria-pressed="false">Draw</button><button id="dPin" aria-pressed="false">Note</button><button id="dSide" aria-expanded="false">Marks</button><button id="dDock" aria-pressed="false">Beside my page</button><button id="dMenu" aria-expanded="false">More</button></header><div id="dwrap"><div id="dscroll" tabindex="0"><div id="dbody"></div></div><aside id="dpanel" hidden></aside></div><div id="dtools" hidden></div><footer id="dfoot"><span id="dpos"></span><input type="range" id="dgo" min="0" max="1000" value="0" aria-label="Place in the book"></footer></section>
+<section id="lib" aria-label="Library" hidden><header><button id="lBack">Back to writing</button><h2>Library</h2><div id="lwho" class="seg"></div><span class="gap"></span><button class="b main" id="lAdd">Add a book or PDF</button></header><div id="lclass" hidden></div><div id="lgrid"></div></section>
+<section id="doc" aria-label="Reading" hidden><header><button id="dBack">Library</button><span id="dTitle"></span><button id="dLess" aria-label="Smaller">−</button><button id="dMore" aria-label="Larger">+</button><button id="dListen">Listen</button><button id="dVoice" title="Who should read?">Voice</button><button id="dHl" aria-pressed="false">Highlight</button><button id="dPen" aria-pressed="false">Draw</button><button id="dPin" aria-pressed="false">Note</button><button id="dSide" aria-expanded="false">Marks</button><button id="dDock" aria-pressed="false">Beside my page</button><button id="dMenu" aria-expanded="false">More</button></header><div id="dwrap"><div id="dscroll" tabindex="0"><div id="dbody"></div></div><aside id="dpanel" hidden></aside></div><div id="dtools" hidden></div><footer id="dfoot"><span id="dpos"></span><input type="range" id="dgo" min="0" max="1000" value="0" aria-label="Place in the book"></footer></section>
 <div id="lpill" role="toolbar" aria-label="Mark the selected text" hidden></div>
 <div id="mk" hidden></div>
 <input type="file" id="fScrap" accept="image/*" multiple hidden aria-label="Choose pictures">
@@ -65,15 +65,17 @@
 <div id="ask" hidden></div>
 <div id="lock" hidden><div><h2>Your book is open in another tab</h2><p>Writing in two places at once could lose words, so this tab is resting.</p><button id="bTake">Write here instead</button></div></div>
 <div id="toast" role="status" hidden></div>
-<script src="files.js?v=15"></script>
-<script src="ornaments.js?v=15"></script>
-<script src="book.js?v=15"></script>
-<script src="sound.js?v=15"></script>
-<script src="voice.js?v=15"></script>
-<script src="board.js?v=15"></script>
-<script src="lib.js?v=15"></script>
-<script src="home.js?v=15"></script>
-<script src="demo.js?v=15"></script>
-<script src="app.js?v=15"></script>
+<script src="files.js?v=17"></script>
+<script src="ornaments.js?v=17"></script>
+<script src="book.js?v=17"></script>
+<script src="sound.js?v=17"></script>
+<script src="voice.js?v=17"></script>
+<script src="board.js?v=17"></script>
+<script src="lib.js?v=17"></script>
+<script src="classics.js?v=17"></script>
+<script src="readers.js?v=17"></script>
+<script src="home.js?v=17"></script>
+<script src="demo.js?v=17"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>

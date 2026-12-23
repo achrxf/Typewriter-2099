@@ -27,8 +27,15 @@ The app opens on your book as you left it, beside doors to everything else and o
 - Daily goal, book length and deadline, sprints
 - Reading view on paper, sepia or night, which reads aloud in a natural voice that runs inside the app (eight English voices, downloaded once)
 
+## The classics
+
+Sixty-eight writers, each with a profile: who they were, what a writer can learn from them, lines from their books, and 252 books to read, mark and listen to. A book is fetched when it is opened or kept (all of them come to 67 MB) and works offline from then on.
+
+Most texts and all cover pictures come from [Standard Ebooks](https://standardebooks.org) (CC0; public-domain paintings), the rest from Project Gutenberg's public-domain texts. Only works whose author and known translators died by 1956, or that are openly shared, are included, so Camus, Hesse, Mann and others are not. *Metamorphosis* and *The Trial* are David Wyllie's copyrighted translations, shared under the Project Gutenberg License, which is printed in full at the end of each. `classics/index.json` lists everything; each `.book` is a gzipped list of text blocks.
+
 ## Library
 
+- Listen to any book or PDF; the sentence being read is lit on the page
 - Read PDF, EPUB, Word, Markdown and text files, full screen or beside the page you are writing
 - Highlight and underline in four colours, write notes, draw and pin notes on PDF pages
 - Contents, search, and your place kept for each book
@@ -60,7 +67,7 @@ On your device. It is never uploaded and never enters this repository. Clearing 
 
 ## Files
 
-`app.js` the app, `home.js` the front room, `sound.js` music and ambience, `book.js` page layout and PDF, `files.js` Word, EPUB and import, `lib.js` the library, `board.js` the scrap board, `voice.js` and `voice-worker.js` reading aloud, `voices` the voices, `demo.js` and `demo-book.json` the tutorial, `ornaments.js` the drawn ornaments, `spell.js` the spelling worker, `sw.js` offline use. No build step. `vendor` holds pdf-lib, fontkit, pdf.js, nspell, the dictionaries and a word list from WordNet; `fonts` holds the typefaces. Their licences are in `vendor/licenses` and `fonts/licenses`.
+`app.js` the app, `home.js` the front room, `sound.js` music and ambience, `classics.js` the classics, `readers.js` choosing a voice, `say` the voice samples, `book.js` page layout and PDF, `files.js` Word, EPUB and import, `lib.js` the library, `board.js` the scrap board, `voice.js` and `voice-worker.js` reading aloud, `voices` the voices, `demo.js` and `demo-book.json` the tutorial, `ornaments.js` the drawn ornaments, `spell.js` the spelling worker, `sw.js` offline use. No build step. `vendor` holds pdf-lib, fontkit, pdf.js, nspell, the dictionaries and a word list from WordNet; `fonts` holds the typefaces. Their licences are in `vendor/licenses` and `fonts/licenses`.
 
 ## The Windows app
 

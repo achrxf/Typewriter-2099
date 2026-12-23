@@ -18,6 +18,7 @@ const TRY=[
 ['rhythm','See the rhythm of your sentences','One bar for each sentence. A flat row means they all run the same length.','See the rhythm',()=>A.go.review('rhythm')],
 ['notes','Keep track of your people','Write down who everyone is. The app counts the chapters where each one appears.','Open the notes',()=>A.go.notes()],
 ['lib','Read with a pencil','Add PDFs and e-books, highlight them, write in the margins, and send passages to your notes.','Open the library',()=>A.go.lib()],
+['classics','Read what the great ones wrote','Dostoevsky, Tolstoy, Nietzsche, Kafka and more: who they were, what to learn from them, and their books.','Meet the writers',()=>A.go.classics()],
 ['sprint','Write against the clock','Twenty-five minutes and nothing else. A thin line on the rail shows the time going.','Start 25 minutes',()=>A.go.sprint()],
 ['publish','See it as a real book','Real pages with margins, ornaments and a title page, ready to save as PDF, Word or e-book.','See the pages',()=>A.go.publish()],
 ['worlds','Start a second world','Every book has its own page, light, board, music and shelf. Step from one to the next.','See your worlds',()=>A.go.worlds()],
@@ -42,7 +43,7 @@ function boardPic(){const b=A.book().board,I=(b?.items||[]).filter(i=>i.k==='not
   const h=i=>i.h||150,x0=Math.min(...I.map(i=>i.x)),y0=Math.min(...I.map(i=>i.y)),x1=Math.max(...I.map(i=>i.x+i.w)),y1=Math.max(...I.map(i=>i.y+h(i))),w=Math.max(x1-x0,(y1-y0)*2.1,500)*1.08,H=w/2.1,ox=(w-(x1-x0))/2,oy=(H-(y1-y0))/2,p=(v,t)=>(v/t*100).toFixed(1)+'%';
   return`<i class="hb" style="background:${BG[b.bg]||BG.cork}">${I.map(i=>{const at=`left:${p(i.x-x0+ox,w)};top:${p(i.y-y0+oy,H)};width:${p(i.w,w)};--r:${i.r||0}deg`;if(i.k==='pic'){const s=PICS.get(i.p);return s?`<u class="ph" style="${at}"><img src="${E(s)}" alt=""></u>`:''}return`<u class="${i.k}" style="${at};${i.k==='note'?`height:${p(h(i),H)};background:${CARDS[i.c]||CARDS.cream};${i.c==='black'?'color:#efe9de':''}`:''}">${E((i.t||'').slice(0,46))}</u>`}).join('')}</i>`}
 const worldPic=()=>{const L=A.worlds();return`<i class="hw n${Math.min(3,L.length)}">${L.slice(0,3).map(w=>A.tile(w)).join('')}</i>`};
-function libPic(){const L=A.lib().slice().sort((a,b)=>(b.opened||b.added||0)-(a.opened||a.added||0)).slice(0,3);const C=L.length?L.map(m=>m.cover?`<u><img src="${E(m.cover)}" alt=""></u>`:`<u class="pl">${E(m.name.slice(0,30))}</u>`):['Your novel','A PDF','Old essays'].map(t=>`<u class="pl gh">${t}</u>`);return`<i class="hs">${C.join('')}</i>`}
+function libPic(){const L=A.lib().slice().sort((a,b)=>(b.opened||b.added||0)-(a.opened||a.added||0)).slice(0,3);const C=L.length?L.map(m=>m.cover?`<u><img src="${E(m.cover)}" alt=""></u>`:`<u class="pl">${E(m.name.slice(0,30))}</u>`):['fyodor-dostoevsky.the-idiot','fyodor-dostoevsky.crime-and-punishment','friedrich-nietzsche.thus-spake-zarathustra'].map(t=>`<u><img src="classics/covers/${t}.webp" alt=""></u>`);return`<i class="hs">${C.join('')}</i>`}
 function pubPic(){const b=A.book(),f=A.titleFont();return`<i class="hp2"><u class="tp"><b style="font-family:${f}">${E(b.title)}</b><svg viewBox="0 0 240 40"><path d="${A.rule()}"/></svg><em>${E(b.author||'')}</em></u><u class="tx"><b style="font-family:${f}">${E(A.cur().title||'One')}</b>${'<s></s>'.repeat(9)}</u></i>`}
 function rhythmPic(){const t=A.cur().text,s=(t.match(/[^.!?…\n]+[.!?…]*/g)||[]).map(x=>x.trim().split(/\s+/).filter(Boolean).length).filter(Boolean).slice(-26),L=s.length>5?s:[7,3,14,22,5,9,2,17,11,4,26,8,6,13,3,19,9,5,15,7],m=Math.max(...L,8);return`<i class="hr2">${L.map(n=>`<u style="height:${Math.max(5,n/m*100)}%"></u>`).join('')}</i>`}
 function daysPic(){let d=A.days(14);const none=!d.some(Boolean);if(none)d=[120,0,340,260,90,0,410,380,150,220,0,300,470,360];const m=Math.max(A.book().goal||0,1,...d);return`<i class="hr2 dy ${none?'gh':''}">${d.map(n=>`<u class="${n?'':'z'}" style="height:${Math.max(3,n/m*100)}%"></u>`).join('')}</i>`}
@@ -57,7 +58,7 @@ function draw(){const b=A.book(),c=A.cur(),n=A.total(),began=n>0,w=Math.min(inne
 <div class="doors">
 ${R('scraps','Scrap board',B?`${N(B)} thing${B>1?'s':''} pinned up`:'Pin notes, draw, tie ideas together',boardPic())}
 ${R('worlds','Worlds',W.length>1?`${W.length} books, each in its own place`:'A place of its own for every book',worldPic())}
-${R('lib','Library',L.length?`${N(L.length)} to read and mark up`:'Read and mark up your <span>e-books</span> and PDFs',libPic())}
+${R('lib','Library',L.length?`${N(L.length)} on your shelf, and the classics`:'Dostoevsky, Kafka and 66 more',libPic())}
 ${R('sound','Music','Piano, rain, wind and fire',musicPic(),'mu')}
 ${R('notes','People, places, ideas',P?`${N(P)} card${P>1?'s':''} so far`:'Everything you must not forget',peoplePic())}
 ${R('review','Review','Spelling, slips, echoes and rhythm',rhythmPic())}
@@ -69,13 +70,13 @@ ${strip(T)}`;box.style.setProperty('--hx',t.x+'px')}
 function strip(T){if(T.length){const [k,h,p,go]=T[tip%T.length];return`<div class="try"><div><small>You haven’t tried this yet</small><p><b>${h}.</b> ${E(p)}</p></div><button class="b" data-h="try" data-v="${k}">${go}</button>${T.length>1?'<button class="lnk" data-h="other">Show me another</button>':''}<button class="lnk" data-h="tutorial">Take the whole tour</button></div>`}
   return`<div class="try"><div><small>You have been everywhere</small><p>The tutorial shows every tool at work on <i>Notes from Underground</i>.</p></div><button class="b" data-h="tutorial">Take the tour</button></div>`}
 const redraw=()=>{if(!shown())return;const f=box.querySelector(':focus'),k=f?.dataset.h,v=f?.dataset.v||'';draw();if(k)(box.querySelector(`[data-h="${k}"][data-v="${v}"]`)||box.querySelector(`[data-h="${k}"]`))?.focus()};
-function open(){A.closeAll();tip=Math.floor(Math.random()*18);draw();box.hidden=false;document.body.classList.add('athome');box.scrollTop=0;$('hGo').focus({preventScroll:true})}
+function open(){A.closeAll();tip=Math.floor(Math.random()*TRY.length);draw();box.hidden=false;document.body.classList.add('athome');box.scrollTop=0;$('hGo').focus({preventScroll:true})}
 function write(){hide();A.focus()}
 box.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const k=b.dataset.h,v=b.dataset.v;
   if(k==='write')return write();if(k==='menu')return A.menu();if(k==='flip'){A.flip();return redraw()}if(k==='other'){tip++;return redraw()}
   if(k==='play'){A.play(v);return redraw()}
   if(k==='try'){const t=TRY.find(x=>x[0]===v);used(v);return t[4]()}
-  hide();({scraps:A.go.scraps,worlds:A.go.worlds,lib:A.go.lib,sound:()=>A.go.panel('sound'),notes:A.go.notes,review:()=>A.go.review('helper'),listen:A.go.listen,publish:A.go.publish,progress:()=>A.go.panel('progress'),settings:()=>A.go.panel('settings'),tutorial:A.go.tutorial})[k]()});
+  hide();({scraps:A.go.scraps,worlds:A.go.worlds,lib:A.go.lib,sound:()=>A.go.panel('sound'),notes:A.go.notes,review:()=>A.go.review('helper'),listen:A.go.readers,publish:A.go.publish,progress:()=>A.go.panel('progress'),settings:()=>A.go.panel('settings'),tutorial:A.go.tutorial})[k]()});
 /* a letter typed here is the next letter of the book */
 addEventListener('keydown',e=>{if(!shown()||!$('pal').hidden||!$('ask').hidden||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;if(e.key.length===1&&(e.key!==' '||!e.target.closest?.('button')))write()},true);
 let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(redraw,120)});
